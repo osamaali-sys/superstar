@@ -1,0 +1,14 @@
+{
+  "name": "superstar",
+  "version": "1.0.0",
+  "description": "A Home Assistant custom card for tracking points and chores for kids",
+  "main": "superstar-card.js",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/osamaali-sys/superstar.git"
+  },
+  "keywords": ["home-assistant", "custom-card", "kids", "points", "chores"],
+  "author": "",
+  "license": "MIT",
+  "homepage": "https://github.com/osamaali-sys/superstar#readme"
+}

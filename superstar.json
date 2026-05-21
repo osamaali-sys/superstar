@@ -1,0 +1,22 @@
+{
+  "kids": [
+    {
+      "name": "Emma",
+      "points": 15,
+      "emoji": "⭐"
+    },
+    {
+      "name": "Liam",
+      "points": 22,
+      "emoji": "✨"
+    },
+    {
+      "name": "Sophia",
+      "points": 18,
+      "emoji": "🌟"
+    }
+  ],
+  "theme": "bright",
+  "points_per_level": 25,
+  "lastUpdated": "2024-01-15T10:30:00Z"
+}

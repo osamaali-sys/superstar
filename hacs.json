@@ -1,0 +1,9 @@
+{
+  "name": "Superstar",
+  "homeassistant": "2024.1.0",
+  "documentation": "https://github.com/osamaali-sys/superstar",
+  "issues": "https://github.com/osamaali-sys/superstar/issues",
+  "requirements": [],
+  "version": "1.0.0",
+  "codeowners": ["@osamaali-sys"]
+}

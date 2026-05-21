@@ -1,0 +1,22 @@
+# Example configuration for Superstar card
+# This file shows how to configure the Superstar card in your Home Assistant dashboard
+
+# Add this to your dashboard YAML configuration:
+
+type: custom:superstar-card
+kids:
+  - name: Emma
+    points: 0
+    emoji: ⭐
+  - name: Liam
+    points: 0
+    emoji: ✨
+  - name: Sophia
+    points: 0
+    emoji: 🌟
+
+# Theme options: 'bright' (default), 'dark', 'pastel'
+theme: bright
+
+# Optional: custom points per level (default is 25)
+points_per_level: 25
