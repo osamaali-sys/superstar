@@ -22,13 +22,13 @@ https://github.com/osamaali-sys/superstar
 3. Go to **Dashboards**
 4. Click the three-dot menu (⋯)
 5. Select **Resources**
-6. Click **CREATE RESOURCE**
+6. Click **ADD RESOURCE**
 7. Enter the repository URL:
    ```
    https://github.com/osamaali-sys/superstar/raw/main/superstar-card.js
    ```
 8. Select **JavaScript Module** as the type
-9. Click **CREATE**
+9. Click **ADD RESOURCE**
 
 ### Step 3: Use in Your Dashboard
 
@@ -36,6 +36,13 @@ Now you can add the card:
 
 ```yaml
 type: custom:superstar-card
+kids:
+  - name: Humza
+    points: 0
+    emoji: ⭐
+  - name: Serena
+    points: 0
+    emoji: ✨
 ```
 
 ## Method 2: Manual File Installation
@@ -63,15 +70,22 @@ Copy `superstar-card.js` to `/config/www/superstar/`
 In Home Assistant Settings:
 1. Go to **Dashboards**
 2. Click menu → **Resources**
-3. Click **CREATE RESOURCE**
+3. Click **ADD RESOURCE**
 4. Enter: `/local/superstar/superstar-card.js`
 5. Select **JavaScript Module**
-6. Click **CREATE**
+6. Click **ADD RESOURCE**
 
 ### Step 5: Use in Dashboard
 
 ```yaml
 type: custom:superstar-card
+kids:
+  - name: Humza
+    points: 0
+    emoji: ⭐
+  - name: Serena
+    points: 0
+    emoji: ✨
 ```
 
 ## Method 3: HACS Installation (Optional)
@@ -88,28 +102,97 @@ If you have HACS installed:
 8. Click **Install**
 9. Refresh your browser
 
+## Important: Card Configuration
+
+⚠️ **Common Mistake:** Don't use `type: panel` with the card. Use the card directly:
+
+### ❌ WRONG:
+```yaml
+title: superstar
+type: panel
+card:  # This should be 'cards' (plural) not 'card'
+  - type: custom:superstar-card
+```
+
+### ✅ CORRECT:
+```yaml
+type: custom:superstar-card
+kids:
+  - name: Humza
+    points: 0
+    emoji: ⭐
+  - name: Serena
+    points: 0
+    emoji: ✨
+```
+
+### ✅ ALSO CORRECT (as a view):
+```yaml
+title: Superstar
+type: sections
+sections:
+  - type: grid
+    cards:
+      - type: custom:superstar-card
+        kids:
+          - name: Humza
+            points: 0
+            emoji: ⭐
+          - name: Serena
+            points: 0
+            emoji: ✨
+```
+
+## Only File Needed
+
+**No other files are required!** The `superstar-card.js` file is completely self-contained:
+- ✅ All JavaScript included
+- ✅ All CSS included
+- ✅ All functionality included
+- ✅ Zero dependencies
+
+Just add the resource and use it!
+
 ## Troubleshooting
+
+### Blank Page After Adding Card
+
+**Problem:** Card shows blank/nothing after adding resource
+
+**Solutions:**
+1. **Check your YAML structure** - Don't use `type: panel` with `card:` (wrong syntax)
+2. **Use correct YAML:**
+   ```yaml
+   type: custom:superstar-card
+   kids:
+     - name: Humza
+       emoji: ⭐
+   ```
+3. **Hard refresh:** `Ctrl+Shift+R` (Windows) or `Cmd+Shift+R` (Mac)
+4. **Clear browser cache:** `Ctrl+Shift+Delete`
+5. **Check browser console:** `F12` → Console (look for red errors)
+6. **Wait a moment:** Resources sometimes take 10-30 seconds to load
 
 ### Resource Not Found Error
 
 - Check the resource path is correct
-- Make sure file exists at the path
+- Make sure the URL is: `https://github.com/osamaali-sys/superstar/raw/main/superstar-card.js`
 - Hard refresh: `Ctrl+Shift+R`
 
 ### Card Type Not Recognized
 
-- Verify the resource is added correctly
-- Check browser console for JavaScript errors
+- Verify the resource is added correctly (should say "Superstar" in resources list)
+- Check browser console for JavaScript errors: `F12`
 - Make sure the JavaScript file loaded successfully
 - Try a different browser
 
 ### YAML Configuration Not Working
 
-- Check YAML indentation (2 spaces)
+- Check YAML indentation (exactly 2 spaces per level)
+- Check for typos in `type: custom:superstar-card`
 - Hard refresh the page
 - Check browser console for errors
-- Try simplest configuration first
 
 ---
 
-**Stuck? Check [TROUBLESHOOTING.md](TROUBLESHOOTING.md) or [FAQ.md](FAQ.md)**
+**Still stuck? Check [TROUBLESHOOTING.md](TROUBLESHOOTING.md) or [FAQ.md](FAQ.md)**
