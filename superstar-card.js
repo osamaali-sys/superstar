@@ -1,12 +1,24 @@
 console.log('Superstar Card loading...');
 
 class SuperstarCard extends HTMLElement {
+  constructor() {
+    super();
+    this._hass = null;
+    this._config = null;
+    this._data = null;
+  }
+
   set hass(hass) {
     this._hass = hass;
-    this.render();
+    if (this._config) {
+      this.render();
+    }
   }
 
   setConfig(config) {
+    if (!config) {
+      throw new Error('Invalid configuration');
+    }
     this._config = config;
     this.loadData();
   }
@@ -440,7 +452,21 @@ class SuperstarCard extends HTMLElement {
   getCardSize() {
     return 4;
   }
+
+  static getConfigElement() {
+    return document.createElement('superstar-card-editor');
+  }
+
+  static getStubConfig() {
+    return {
+      points_per_level: 25,
+      kids: [
+        { name: 'Child 1', points: 0, emoji: '⭐' },
+        { name: 'Child 2', points: 0, emoji: '✨' }
+      ]
+    };
+  }
 }
 
 customElements.define('superstar-card', SuperstarCard);
-console.log('Superstar Card registered');
+console.log('Superstar Card registered successfully');
