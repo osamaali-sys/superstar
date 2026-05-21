@@ -1,3 +1,5 @@
+console.log('Superstar Card loading...');
+
 class SuperstarCard extends HTMLElement {
   set hass(hass) {
     this._hass = hass;
@@ -441,3 +443,4 @@ class SuperstarCard extends HTMLElement {
 }
 
 customElements.define('superstar-card', SuperstarCard);
+console.log('Superstar Card registered');
